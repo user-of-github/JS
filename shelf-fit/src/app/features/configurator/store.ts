@@ -1,5 +1,6 @@
 import { action, computed, makeObservable, observable } from 'mobx';
 import type { DeskItem } from './types/DeskItem.type.ts';
+import { DeskSize } from './constants/desk-size.constant.ts';
 
 const initialState: readonly DeskItem[] = [
   {
@@ -15,6 +16,8 @@ const initialState: readonly DeskItem[] = [
 export class ConfiguratorStore {
   public items: DeskItem[] = [...initialState];
   public selectedId: string | null = null;
+  public deskWidth = DeskSize.DESK_WIDTH;
+  public deskDepth = DeskSize.DESK_DEPTH;
 
   constructor() {
     makeObservable<ConfiguratorStore>(
@@ -22,8 +25,11 @@ export class ConfiguratorStore {
       {
         items: observable,
         selectedId: observable,
+        deskWidth: observable,
+        deskDepth: observable,
         selectItem: action,
         moveItem: action,
+        resizeDesk: action,
         selectedItem: computed,
       },
       { deep: true },
@@ -46,5 +52,25 @@ export class ConfiguratorStore {
 
     item.x = x;
     item.y = y;
+  }
+
+  resizeDesk(width: number, depth: number): string | null {
+    const deskItem = this.items.find((item) => item.id === 'laptop');
+    if (!deskItem) {
+      return 'Похоже, выбранный предмет не найден.';
+    }
+
+    if (width < deskItem.width || depth < deskItem.depth) {
+      return 'Стол не может быть меньше предмета.';
+    }
+
+    if (width > DeskSize.DESK_WIDTH || depth > DeskSize.DESK_DEPTH) {
+      return 'Стол не может быть больше максимального размера.';
+    }
+
+    this.deskWidth = width;
+    this.deskDepth = depth;
+
+    return null;
   }
 }

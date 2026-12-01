@@ -8,6 +8,8 @@ interface CanvasProps {
 }
 
 export const Canvas: React.FC<CanvasProps> = observer(({ store }: CanvasProps) => {
+  const { deskWidth, deskDepth } = store;
+
   return (
     <svg
       viewBox={`0 0 ${DeskSize.DESK_WIDTH} ${DeskSize.DESK_DEPTH}`}
@@ -15,8 +17,8 @@ export const Canvas: React.FC<CanvasProps> = observer(({ store }: CanvasProps) =
       aria-label='table, top view'
     >
       <rect
-        width={DeskSize.DESK_WIDTH}
-        height={DeskSize.DESK_DEPTH}
+        width={deskWidth}
+        height={deskDepth}
         fill='#e7d4b8'
         onClick={() => store.selectItem(null)}
       />

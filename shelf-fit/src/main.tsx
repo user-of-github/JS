@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
 import { RouterProvider } from '@tanstack/react-router';
 import { appRouter } from './app/router/router.config.ts';
+import './i18n';
 
 declare module '@tanstack/react-router' {
   interface Register {

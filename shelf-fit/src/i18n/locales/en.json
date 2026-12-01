@@ -1,0 +1,34 @@
+{
+  "common": {
+    "dimensions": {
+      "sm": "sm"
+    },
+    "directions": {
+      "further": "further",
+      "left": "left",
+      "right": "right",
+      "closer": "closer"
+    }
+  },
+  "pages": {
+    "configurator": {
+      "selectItem": "Select item on the scheme",
+      "moveRight": "Move item to the right",
+      "moveLeft": "Move item to the left",
+      "moveUp": "Move item to the up",
+      "moveBottom": "Move item to the bottom",
+      "deskSize": "Desk size",
+      "width": "Width",
+      "depth": "Depth",
+      "deskTooSmall": "Desk cannot be smaller than the item.",
+      "deskTooBig": "Desk cannot be larger than the maximum size.",
+      "itemNotFound": "It seems the selected item was not found."
+    },
+    "home": {
+
+    },
+    "about": {
+
+    }
+  }
+}
