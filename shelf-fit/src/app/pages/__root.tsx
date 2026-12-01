@@ -1,10 +1,9 @@
 import { Outlet, createRootRoute } from '@tanstack/react-router';
-import { NavigationBar } from '../shared/navigation/navbar';
+import { NavigationBar } from '../../shared/navigation/navbar.tsx';
 
 const RootLayout = () => (
-  <div className='container w-full flex flex-col m-auto'>
+  <div className='container w-full flex flex-col m-auto mx-auto!'>
     <NavigationBar />
-    <hr />
     <Outlet />
   </div>
 );

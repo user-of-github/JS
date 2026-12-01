@@ -13,6 +13,8 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "^1.170.46",
+    "mobx": "^7.1.8",
+    "mobx-react-lite": "^5.1.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
