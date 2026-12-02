@@ -22,7 +22,15 @@
       "depth": "Depth",
       "deskTooSmall": "Desk cannot be smaller than the item.",
       "deskTooBig": "Desk cannot be larger than the maximum size.",
-      "itemNotFound": "It seems the selected item was not found."
+      "itemNotFound": "It seems the selected item was not found.",
+      "deskInvalidSize": "Invalid desk size.",
+      "itemOutsideDesk": "Item \"{{name}}\" is outside the desk bounds.",
+      "noFreeSpace": "No free space on the desk."
+    },
+    "modal": {
+      "addItemTrigger": "+ Add item",
+      "addItemTitle": "Add item",
+      "addItemDescription": "Choose what to put on the desk."
     },
     "home": {
 
@@ -30,5 +38,10 @@
     "about": {
 
     }
+  },
+  "products": {
+    "laptop": "Laptop",
+    "keyboard": "Keyboard",
+    "monitor": "Monitor"
   }
 }

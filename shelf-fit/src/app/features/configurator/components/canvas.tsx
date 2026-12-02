@@ -44,7 +44,7 @@ export const Canvas: React.FC<CanvasProps> = observer(({ store }: CanvasProps) =
             fontSize={3.5}
             fill='white'
           >
-            {item.name}
+            {item.nameKey}
           </text>
         </g>
       ))}

@@ -18,35 +18,17 @@ export const Inspector = observer(({ store }: InspectorProps) => {
     );
   }
 
-  const maxX = store.deskWidth - item.width;
-  const maxY = store.deskDepth - item.depth;
-
   const move = (direction: Direction) => {
     if (!item) {
       return;
     }
 
-    switch (direction) {
-      case 'right':
-        store.moveItem(item.id, Math.min(item.x + 5, maxX), item.y);
-        break;
-      case 'left':
-        store.moveItem(item.id, Math.max(item.x - 5, 0), item.y);
-        break;
-      case 'up':
-        store.moveItem(item.id, item.x, Math.max(item.y - 5, 0));
-        break;
-      case 'down':
-        store.moveItem(item.id, item.x, Math.min(item.y + 5, maxY));
-        break;
-    }
+    store.moveItemBy(item.id, direction, 5);
   };
-
-
 
   return (
     <aside>
-      <h2>{item.name}</h2>
+      <h2>{item.nameKey}</h2>
       <p>
         x: {item.x} <LocaleMessage path="common.dimensions.sm"/>, y: {item.y} <LocaleMessage path="common.dimensions.sm"/>
       </p>

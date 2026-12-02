@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import type { ConfiguratorStore } from '../store.ts';
 import { LocaleMessage } from '../../../../shared/components/locale-message';
@@ -11,10 +10,9 @@ interface DeskSizeControlsProps {
 
 export const DeskSizeControls = observer(({ store }: DeskSizeControlsProps) => {
   const { deskWidth: width, deskDepth: depth } = store;
-  const [error, setError] = useState<string | null>(null);
 
   const resize = (nextWidth: number, nextDepth: number) => {
-    setError(store.resizeDesk(nextWidth, nextDepth));
+    store.resizeDesk(nextWidth, nextDepth);
   };
 
   const resizeButtonClass = `grid cursor-pointer place-items-center rounded-full
@@ -73,8 +71,6 @@ export const DeskSizeControls = observer(({ store }: DeskSizeControlsProps) => {
           +
         </button>
       </div>
-
-      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
     </div>
   );
 });
